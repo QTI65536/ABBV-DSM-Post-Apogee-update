@@ -1,51 +1,83 @@
-
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AbbVie (ABBV) — Apogee Confirmation Update</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: var(--font-sans); color: var(--color-text-primary); }
-  .wrap { max-width: 680px; padding: 0 0 2rem; }
-  .badge { display: inline-block; font-size: 11px; font-weight: 500; padding: 2px 8px; border-radius: 4px; letter-spacing: .03em; }
-  .badge-buy { background: var(--color-background-success); color: var(--color-text-success); }
-  .badge-core { background: var(--color-background-info); color: var(--color-text-info); }
-  .badge-pass { background: var(--color-background-success); color: var(--color-text-success); }
-  .badge-warn { background: var(--color-background-warning); color: var(--color-text-warning); }
-  .badge-neutral { background: var(--color-background-secondary); color: var(--color-text-secondary); }
-  .hdr { font-size: 11px; font-weight: 500; color: var(--color-text-secondary); letter-spacing: .08em; text-transform: uppercase; margin: 1.5rem 0 .5rem; border-bottom: 0.5px solid var(--color-border-tertiary); padding-bottom: 4px; }
-  .verdict-block { border: 1.5px solid var(--color-border-success); border-radius: var(--border-radius-lg); padding: 1rem 1.25rem; margin: 1rem 0; }
-  .verdict-title { font-size: 20px; font-weight: 500; color: var(--color-text-success); }
-  .verdict-sub { font-size: 13px; color: var(--color-text-secondary); margin-top: 4px; }
-  table { width: 100%; border-collapse: collapse; font-size: 12px; margin: .5rem 0; }
-  th { text-align: left; color: var(--color-text-secondary); font-weight: 500; padding: 5px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); }
-  td { padding: 5px 8px; border-bottom: 0.5px solid var(--color-border-tertiary); vertical-align: top; line-height: 1.5; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1a1a1a;
+    background: #f4f3ef;
+    padding: 24px 16px;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 2rem 2rem 2.5rem;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+  }
+  .eyebrow { font-size: 11px; color: #6b6b68; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .25rem; }
+  .title { font-size: 24px; font-weight: 600; margin-bottom: .15rem; line-height: 1.3; }
+  .subtitle { font-size: 13px; color: #6b6b68; margin-bottom: 1.5rem; }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 5px; letter-spacing: .03em; white-space: normal; max-width: 100%; }
+  .badge-buy { background: #e3f2e8; color: #1e6b3b; }
+  .badge-core { background: #e3edfa; color: #1a5494; }
+  .badge-pass { background: #e3f2e8; color: #1e6b3b; }
+  .badge-warn { background: #fdf0dc; color: #92590f; }
+  .badge-neutral { background: #ececea; color: #555552; }
+  .hdr { font-size: 11px; font-weight: 700; color: #6b6b68; letter-spacing: .08em; text-transform: uppercase; margin: 1.75rem 0 .6rem; border-bottom: 1px solid #e2e1dc; padding-bottom: 5px; }
+  .verdict-block { border: 2px solid #2e9e5b; border-radius: 10px; padding: 1.1rem 1.4rem; margin: 1rem 0; background: #f4fbf6; }
+  .verdict-title { font-size: 19px; font-weight: 700; color: #1e6b3b; line-height: 1.35; }
+  .verdict-sub { font-size: 13px; color: #4a4a47; margin-top: 6px; line-height: 1.65; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: .5rem 0 1rem; table-layout: fixed; }
+  td, th { min-width: 0; }
+  th { text-align: left; color: #6b6b68; font-weight: 600; padding: 6px 8px; border-bottom: 1.5px solid #e2e1dc; word-wrap: break-word; }
+  td { padding: 6px 8px; border-bottom: 1px solid #ececea; vertical-align: top; line-height: 1.55; word-wrap: break-word; overflow-wrap: break-word; }
   tr:last-child td { border-bottom: none; }
-  .red { color: var(--color-text-danger); }
-  .grn { color: var(--color-text-success); }
-  .amb { color: var(--color-text-warning); }
-  .section-note { font-size: 12px; color: var(--color-text-secondary); line-height: 1.6; margin: .4rem 0; }
-  .kv { display: flex; gap: 8px; margin: .25rem 0; font-size: 13px; }
-  .kv-k { color: var(--color-text-secondary); min-width: 175px; flex-shrink: 0; }
-  .kv-v { font-weight: 500; }
-  .gate1box { border: 1px solid var(--color-border-secondary); border-radius: var(--border-radius-md); padding: .75rem 1rem; margin: .5rem 0; background: var(--color-background-secondary); }
-  .adv { border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-md); padding: .75rem 1rem; margin: .5rem 0; background: var(--color-background-secondary); }
-  .adv-lbl { font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--color-text-danger); margin-bottom: 4px; }
-  .adv-body { font-size: 13px; line-height: 1.6; color: var(--color-text-primary); }
+  .red { color: #b3261e; font-weight: 600; }
+  .grn { color: #1e6b3b; font-weight: 600; }
+  .amb { color: #92590f; font-weight: 600; }
+  .section-note { font-size: 12.5px; color: #4a4a47; line-height: 1.65; margin: .5rem 0; }
+  .kv { display: flex; gap: 10px; margin: .35rem 0; font-size: 13px; flex-wrap: wrap; }
+  .kv-k { color: #6b6b68; min-width: 175px; flex-shrink: 0; }
+  .kv-v { font-weight: 600; flex: 1; min-width: 200px; }
+  .gate1box { border: 1px solid #e2e1dc; border-radius: 8px; padding: .9rem 1.1rem; margin: .6rem 0; background: #f8f8f6; }
+  .adv { border: 1px solid #e2e1dc; border-radius: 8px; padding: .9rem 1.1rem; margin: .6rem 0; background: #f8f8f6; }
+  .adv-lbl { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #b3261e; margin-bottom: 5px; }
+  .adv-body { font-size: 13px; line-height: 1.65; color: #1a1a1a; }
+  .adv-body p { margin-bottom: .6rem; }
+  .adv-body p:last-child { margin-bottom: 0; }
+  .footer-note { margin-top: 1.5rem; font-size: 11px; color: #6b6b68; border-top: 1px solid #e2e1dc; padding-top: 10px; line-height: 1.6; }
+  @media (max-width: 600px) {
+    .wrap { padding: 1.25rem 1.1rem 1.75rem; }
+    .title { font-size: 19px; }
+    table, th, td { font-size: 11.5px; }
+    .kv-k { min-width: 130px; }
+  }
 </style>
-
+</head>
+<body>
 <div class="wrap">
 
-  <div style="font-size:11px; color:var(--color-text-secondary); letter-spacing:.05em; text-transform:uppercase; margin-bottom:.25rem;">Hybrid Portfolio Architect V4.2.1 — DSM Engine · Override 9 Re-Run</div>
-  <div style="font-size:22px; font-weight:500; margin-bottom:.15rem;">AbbVie (ABBV) — Apogee Deal Confirmation Update</div>
-  <div style="font-size:13px; color:var(--color-text-secondary); margin-bottom:1rem;">Analysis Date: June 22, 2026 &middot; Price: $231.38 (was $216.49 on 6/19) &middot; +6.9% on deal confirmation</div>
+  <div class="eyebrow">Hybrid Portfolio Architect V4.2.1 — DSM Engine &middot; Override 9 Re-Run</div>
+  <div class="title">AbbVie (ABBV) — Apogee Deal Confirmation Update</div>
+  <div class="subtitle">Analysis Date: June 22, 2026 &middot; Price: $231.38 (was $216.49 on 6/19) &middot; +6.9% on deal confirmation</div>
 
   <div class="verdict-block">
-    <div class="verdict-title">✅ BUY — verdict unchanged, but the easy money on this specific catalyst is gone</div>
+    <div class="verdict-title">&#10003; BUY — verdict unchanged, but the easy money on this specific catalyst is gone</div>
     <div class="verdict-sub">Classification: LEADERSHIP (unchanged) &middot; Growth sleeve &middot; This is NOT a fresh "add the news" signal — the market already repriced it this morning</div>
   </div>
 
-  <div class="hdr">Gate 1e — Override 9 Applied (Rumor → Confirmed)</div>
+  <div class="hdr">Gate 1e — Override 9 Applied (Rumor &rarr; Confirmed)</div>
   <div class="gate1box">
     <div class="kv"><span class="kv-k">Status</span><span class="kv-v">Previously flagged as an unconfirmed, single-source rumor (Financial Times, June 19, 2026, citing unnamed sources). Now CONFIRMED via definitive merger agreement and joint 8-K filing, June 22, 2026.</span></div>
     <div class="kv"><span class="kv-k">Deal terms</span><span class="kv-v">$135.11/share cash for Apogee Therapeutics (APGE), total equity value ~$10.9B, ~$10.1B net of Apogee's cash. All-cash, debt-financed. Board-approved both sides. Expected close Q3 2026.</span></div>
-    <div class="kv"><span class="kv-k">EPS dilution/accretion timeline (disclosed)</span><span class="kv-v amb">~$0.14/share dilutive in 2026, ~$0.46/share dilutive in 2027, turning accretive in 2032. This is a 6-year wait for this specific deal to pay for itself on EPS — a real, quantifiable near-term cost, not a free option.</span></div>
+    <div class="kv"><span class="kv-k">EPS dilution/accretion timeline</span><span class="kv-v amb">~$0.14/share dilutive in 2026, ~$0.46/share dilutive in 2027, turning accretive in 2032. This is a 6-year wait for this specific deal to pay for itself on EPS — a real, quantifiable near-term cost, not a free option.</span></div>
     <div class="kv"><span class="kv-k">Per Override 9 protocol</span><span class="kv-v">Treating this as the expected resolution of a documented watch item, not a surprise requiring a full model rebuild. Gates 1-3 re-run below with confirmed terms.</span></div>
   </div>
 
@@ -54,70 +86,78 @@
   <div class="kv"><span class="kv-k">(b) Post-VL material developments</span><span class="kv-v amb">YES — the Apogee acquisition itself, confirmed today, is the material development. Not yet reflected in any VL estimate (VL's existing $14.25 2026E EPS predates this announcement and does not include the disclosed dilution).</span></div>
   <div class="kv"><span class="kv-k">(c) EPS estimates updated</span><span class="kv-v amb">YES, modeled below. The disclosed ~$0.14/share 2026 dilution and ~$0.46/share 2027 dilution are now incorporated into the Updated Base scenario, which previously did not account for this specific, named cost.</span></div>
   <div class="kv"><span class="kv-k">(d) FG/VL divergence</span><span class="kv-v">No new divergence introduced by this development; prior Gate 1d finding (no material divergence) stands.</span></div>
-  <div class="kv"><span class="kv-k">(e) Pending M&A / rumor search (re-run)</span><span class="kv-v">No additional unconfirmed rumors found beyond the now-confirmed Apogee deal. Stated affirmatively per Gate 1e requirement.</span></div>
+  <div class="kv"><span class="kv-k">(e) Pending M&amp;A / rumor search (re-run)</span><span class="kv-v">No additional unconfirmed rumors found beyond the now-confirmed Apogee deal. Stated affirmatively per Gate 1e requirement.</span></div>
 
   <div class="hdr">Gate 3 — Updated Optionality Table</div>
   <table>
+    <colgroup><col style="width:30%"><col style="width:26%"><col style="width:22%"><col style="width:22%"></colgroup>
     <thead><tr><th>Optionality Item</th><th>Status</th><th>Probability</th><th>Revenue Date</th></tr></thead>
     <tbody>
-      <tr><td>Apogee / zumilokibart (IL-13, atopic dermatitis + asthma)</td><td>CONFIRMED definitive agreement; pending close Q3 2026, shareholder/regulatory approval outstanding</td><td><span class="badge badge-core">Medium ~50% (per Gate 3e default for confirmed-but-unconsummated M&A)</span></td><td>Zero revenue today; Phase 3 starting later this year; accretive only by 2032</td></tr>
-      <tr><td>Rinvoq alopecia areata indication</td><td>Unchanged from prior review — FDA submission filed</td><td><span class="badge badge-pass">High &gt;70%</span></td><td>2027</td></tr>
+      <tr><td>Apogee / zumilokibart (IL-13, atopic dermatitis + asthma)</td><td>CONFIRMED definitive agreement; pending close Q3 2026, shareholder/regulatory approval outstanding</td><td><span class="badge badge-core">Medium ~50%</span></td><td>Zero revenue today; Phase 3 starting later this year; accretive only by 2032</td></tr>
+      <tr><td>Rinvoq alopecia areata indication</td><td>Unchanged — FDA submission filed</td><td><span class="badge badge-pass">High &gt;70%</span></td><td>2027</td></tr>
       <tr><td>Skyrizi Crohn's combination</td><td>Unchanged — Phase 2b positive data</td><td><span class="badge badge-core">Medium ~50%</span></td><td>2029-2030</td></tr>
       <tr><td>RemeGen PD-1/VEGF bispecific</td><td>Unchanged — deal closed prior to this review</td><td><span class="badge badge-core">Medium ~45%</span></td><td>2028-2029</td></tr>
     </tbody>
   </table>
-  <div class="section-note">Per Gate 3e's new default treatment for confirmed-but-unconsummated M&A: Apogee is classified Medium probability (~50%), not High, despite being a signed definitive agreement — deal-specific risk here includes Apogee shareholder vote and customary regulatory approval, both still outstanding through the Q3 2026 close target. This keeps Apogee in the bull EPS scenario, consistent with how it was already being treated directionally before confirmation, rather than promoting it to the base case prematurely.</div>
+  <div class="section-note">Per Gate 3e's default treatment for confirmed-but-unconsummated M&amp;A: Apogee is classified Medium probability (~50%), not High, despite being a signed definitive agreement — deal-specific risk here includes Apogee shareholder vote and customary regulatory approval, both still outstanding through the Q3 2026 close target. This keeps Apogee in the bull EPS scenario, consistent with how it was already being treated directionally before confirmation, rather than promoting it to the base case prematurely.</div>
 
   <div class="hdr">What actually changed in the model</div>
   <table>
+    <colgroup><col style="width:28%"><col style="width:24%"><col style="width:28%"><col style="width:20%"></colgroup>
     <thead><tr><th>Input</th><th>Prior review (6/19)</th><th>This review (6/22)</th><th>Change</th></tr></thead>
     <tbody>
       <tr><td>Price</td><td>$216.49</td><td>$231.38</td><td class="amb">+6.9%</td></tr>
-      <tr><td>2026E EPS (Updated Base)</td><td>~$14.25 (no Apogee drag)</td><td>~$14.11 (incl. ~$0.14 dilution)</td><td class="red">−$0.14</td></tr>
-      <tr><td>2027E EPS (Updated Base)</td><td>~$16.10</td><td>~$15.64 (incl. ~$0.46 dilution)</td><td class="red">−$0.46</td></tr>
-      <tr><td>2030 EPS (Updated Base)</td><td>$19.80</td><td>$19.50 (modest near-term drag persists)</td><td class="red">−$0.30</td></tr>
-      <tr><td>Pipeline quality (bull case)</td><td>RemeGen, etentamig, obesity early-stage</td><td>+ confirmed late-stage IL-13 asset (zumilokibart) targeting a named $10B+ market opportunity (Dupixent-competitive)</td><td class="grn">Improved — more credible bull case</td></tr>
+      <tr><td>2026E EPS (Updated Base)</td><td>~$14.25 (no Apogee drag)</td><td>~$14.11 (incl. ~$0.14 dilution)</td><td class="red">&minus;$0.14</td></tr>
+      <tr><td>2027E EPS (Updated Base)</td><td>~$16.10</td><td>~$15.64 (incl. ~$0.46 dilution)</td><td class="red">&minus;$0.46</td></tr>
+      <tr><td>2030 EPS (Updated Base)</td><td>$19.80</td><td>$19.50 (modest drag persists)</td><td class="red">&minus;$0.30</td></tr>
+      <tr><td>Pipeline quality (bull case)</td><td>RemeGen, etentamig, obesity early-stage</td><td>+ confirmed late-stage IL-13 asset targeting a Dupixent-competitive market</td><td class="grn">Improved</td></tr>
     </tbody>
   </table>
 
   <div class="hdr">Module 14 — Updated 2030 Back-Calc (re-run at $231.38 entry)</div>
   <table>
+    <colgroup><col style="width:28%"><col style="width:13%"><col style="width:13%"><col style="width:15%"><col style="width:14%"><col style="width:17%"></colgroup>
     <thead><tr><th>Scenario</th><th>2030 EPS</th><th>Target P/E</th><th>2030 Price</th><th>+Div (4yr)</th><th>IRR from $231.38</th></tr></thead>
     <tbody>
       <tr><td>(a) VL Base</td><td>$18.50</td><td>15.6x</td><td>$288.60</td><td>$30.00</td><td class="amb">~8.3%</td></tr>
       <tr><td>(b) Updated Base (incl. Apogee dilution)</td><td>$19.50</td><td>17.3x</td><td>$337.35</td><td>$30.50</td><td class="grn">~10.9%</td></tr>
       <tr><td>(c) Bear (Skyrizi/Rinvoq deceleration)</td><td>$16.00</td><td>14.0x</td><td>$224.00</td><td>$28.50</td><td class="red">~1.6%</td></tr>
-      <tr><td>(d) Bull (Apogee + obesity/oncology optionality land)</td><td>$23.00</td><td>20.8x</td><td>$478.40</td><td>$31.50</td><td class="grn" style="color:var(--color-text-success);">~13.6%</td></tr>
+      <tr><td>(d) Bull (Apogee + obesity/oncology optionality land)</td><td>$23.00</td><td>20.8x</td><td>$478.40</td><td>$31.50</td><td class="grn">~13.6%</td></tr>
     </tbody>
   </table>
-  <div class="section-note"><strong>This is the key finding:</strong> the Updated Base case still clears the 10% hurdle (10.9%), so LEADERSHIP classification is preserved — but every IRR figure has compressed versus the prior review, purely because you'd now be paying $231 instead of $216 for the same underlying business plus a long-dated, dilutive-near-term pipeline addition. The VL Base scenario has fallen from comfortably-clearing (10.5%) to barely-clearing (8.3%) the hurdle. The stock did the work of pricing in the good news already — you're now buying after the re-rating, not before it.</div>
+  <div class="section-note"><strong>Key finding:</strong> the Updated Base case still clears the 10% hurdle (10.9%), so LEADERSHIP classification is preserved — but every IRR figure has compressed versus the prior review, purely because you'd now be paying $231 instead of $216 for the same underlying business plus a long-dated, dilutive-near-term pipeline addition. The VL Base scenario has fallen from comfortably-clearing (10.5%) to barely-clearing (8.3%) the hurdle. The stock did the work of pricing in the good news already — you're now buying after the re-rating, not before it.</div>
 
   <div class="hdr">Pre-Verdict Checklist — Gate 4: Quick Symmetry Check (BUY verdict, abbreviated per spec)</div>
   <div class="adv">
-    <div class="adv-lbl">⚡ Adversarial Analyst — Should You Chase This Move?</div>
+    <div class="adv-lbl">Adversarial Analyst — Should You Chase This Move?</div>
     <div class="adv-body">
-      <p style="margin-bottom:.5rem;">Be honest about what actually happened today: the stock moved up ~6.9% on news that won't be EPS-accretive until 2032. That's not the market pricing in near-term earnings power — it's the market re-rating the long-term pipeline-quality story, rewarding AbbVie for buying a credible, late-stage, Dupixent-competitive asset rather than another early-stage lottery ticket. That's a legitimate reason for a re-rating, but it's already happened. Buying today means paying today's price for tomorrow's narrative, which the market has already substantially captured.</p>
-      <p style="margin-bottom:.5rem;">The Vertical Wall question (per the FOMO Filter) is worth asking directly: did price move further than the underlying EPS justifies? Here, EPS estimates actually went DOWN slightly (near-term dilution), while price went UP 6.9% — that's a classic short-term divergence the framework is built to flag. It doesn't mean the move is wrong on a 7-year view, but it does mean today's price embeds more optimism about 2032+ than today's numbers can verify.</p>
+      <p>Be honest about what actually happened today: the stock moved up ~6.9% on news that won't be EPS-accretive until 2032. That's not the market pricing in near-term earnings power — it's the market re-rating the long-term pipeline-quality story, rewarding AbbVie for buying a credible, late-stage, Dupixent-competitive asset rather than another early-stage lottery ticket. That's a legitimate reason for a re-rating, but it's already happened. Buying today means paying today's price for tomorrow's narrative, which the market has already substantially captured.</p>
+      <p>The Vertical Wall question (per the FOMO Filter) is worth asking directly: did price move further than the underlying EPS justifies? Here, EPS estimates actually went DOWN slightly (near-term dilution), while price went UP 6.9% — that's a classic short-term divergence the framework is built to flag. It doesn't mean the move is wrong on a 7-year view, but it does mean today's price embeds more optimism about 2032+ than today's numbers can verify.</p>
     </div>
   </div>
 
   <div class="hdr">Should you add more — direct answer</div>
   <table>
+    <colgroup><col style="width:40%"><col style="width:60%"></colgroup>
     <tbody>
       <tr><td>Verdict change</td><td><span class="badge badge-pass">NONE — still BUY/LEADERSHIP</span></td></tr>
-      <tr><td>Is today specifically a good add point</td><td><span class="badge badge-warn">NOT IDEAL — you'd be buying after a 6.9% pop on a long-dated, dilutive catalyst</span></td></tr>
+      <tr><td>Is today specifically a good add point</td><td><span class="badge badge-warn">NOT IDEAL — buying after a 6.9% pop on a long-dated, dilutive catalyst</span></td></tr>
       <tr><td>Original strike framing</td><td>$216.49 was already inside the attractive zone, below VL's 18-month midpoint ($284) and below analyst consensus (~$253)</td></tr>
       <tr><td>New price vs. consensus target</td><td>$231.38 vs. ~$253.55 consensus — still ~9.6% below consensus, still has room, but less margin than three days ago</td></tr>
     </tbody>
   </table>
   <div class="section-note">If you already own ABBV from the prior entry near $216, this news is a genuine positive for the long-term thesis and you don't need to do anything — hold, the LEADERSHIP classification and phased-entry plan stand. If you're deciding whether to add <em>today specifically</em>, the honest answer is this is a worse entry point than three days ago, not a better one — you'd be paying a premium for a catalyst that's already been priced in, with no corresponding near-term earnings improvement to justify chasing it. The thesis didn't get better enough to justify the higher price; the price moved on sentiment about a deal that doesn't pay off for six years.</div>
 
-  <div class="verdict-block" style="margin-top:1rem;">
-    <div class="verdict-title">✅ BUY (phased entry) — LEADERSHIP, unchanged</div>
-    <div class="verdict-sub" style="margin-top:.4rem;">
-      If you're continuing a phased entry plan and this was simply your next scheduled tranche regardless of daily price action, there's no reason to deviate — the fundamentals still clear the hurdle and the long-term pipeline quality genuinely improved. <br><br>
-      If you're asking "should I add <em>because of</em> today's news," the better discipline is to let the post-deal volatility settle over the next 1-2 weeks rather than chasing the pop — M&A-driven moves often give back some of the initial reaction once the immediate dilution math gets fully digested by the market. There's no urgency here; this isn't a name with a narrow window that closes.
+  <div class="verdict-block" style="margin-top:1.25rem;">
+    <div class="verdict-title">&#10003; BUY (phased entry) — LEADERSHIP, unchanged</div>
+    <div class="verdict-sub">
+      If you're continuing a phased entry plan and this was simply your next scheduled tranche regardless of daily price action, there's no reason to deviate — the fundamentals still clear the hurdle and the long-term pipeline quality genuinely improved.<br><br>
+      If you're asking "should I add <em>because of</em> today's news," the better discipline is to let the post-deal volatility settle over the next 1-2 weeks rather than chasing the pop — M&amp;A-driven moves often give back some of the initial reaction once the immediate dilution math gets fully digested by the market. There's no urgency here; this isn't a name with a narrow window that closes.
     </div>
   </div>
 
+  <div class="footer-note">Hybrid Portfolio Architect V4.2.1 — DSM Engine &middot; Generated for personal use &middot; Not financial advice</div>
+
 </div>
+</body>
+</html>
