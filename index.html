@@ -1,163 +1,184 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AbbVie (ABBV) — Apogee Confirmation Update</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ABBV — DSM V4.2.5 Investment Report</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: #1a1a1a;
-    background: #f4f3ef;
-    padding: 24px 16px;
-    line-height: 1.5;
-  }
-  .wrap {
-    max-width: 760px;
-    margin: 0 auto;
-    background: #ffffff;
-    border-radius: 12px;
-    padding: 2rem 2rem 2.5rem;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-  }
-  .eyebrow { font-size: 11px; color: #6b6b68; letter-spacing: .05em; text-transform: uppercase; margin-bottom: .25rem; }
-  .title { font-size: 24px; font-weight: 600; margin-bottom: .15rem; line-height: 1.3; }
-  .subtitle { font-size: 13px; color: #6b6b68; margin-bottom: 1.5rem; }
-  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 10px; border-radius: 5px; letter-spacing: .03em; white-space: normal; max-width: 100%; }
-  .badge-buy { background: #e3f2e8; color: #1e6b3b; }
-  .badge-core { background: #e3edfa; color: #1a5494; }
-  .badge-pass { background: #e3f2e8; color: #1e6b3b; }
-  .badge-warn { background: #fdf0dc; color: #92590f; }
-  .badge-neutral { background: #ececea; color: #555552; }
-  .hdr { font-size: 11px; font-weight: 700; color: #6b6b68; letter-spacing: .08em; text-transform: uppercase; margin: 1.75rem 0 .6rem; border-bottom: 1px solid #e2e1dc; padding-bottom: 5px; }
-  .verdict-block { border: 2px solid #2e9e5b; border-radius: 10px; padding: 1.1rem 1.4rem; margin: 1rem 0; background: #f4fbf6; }
-  .verdict-title { font-size: 19px; font-weight: 700; color: #1e6b3b; line-height: 1.35; }
-  .verdict-sub { font-size: 13px; color: #4a4a47; margin-top: 6px; line-height: 1.65; }
-  table { width: 100%; border-collapse: collapse; font-size: 12.5px; margin: .5rem 0 1rem; table-layout: fixed; }
-  td, th { min-width: 0; }
-  th { text-align: left; color: #6b6b68; font-weight: 600; padding: 6px 8px; border-bottom: 1.5px solid #e2e1dc; word-wrap: break-word; }
-  td { padding: 6px 8px; border-bottom: 1px solid #ececea; vertical-align: top; line-height: 1.55; word-wrap: break-word; overflow-wrap: break-word; }
-  tr:last-child td { border-bottom: none; }
-  .red { color: #b3261e; font-weight: 600; }
-  .grn { color: #1e6b3b; font-weight: 600; }
-  .amb { color: #92590f; font-weight: 600; }
-  .section-note { font-size: 12.5px; color: #4a4a47; line-height: 1.65; margin: .5rem 0; }
-  .kv { display: flex; gap: 10px; margin: .35rem 0; font-size: 13px; flex-wrap: wrap; }
-  .kv-k { color: #6b6b68; min-width: 175px; flex-shrink: 0; }
-  .kv-v { font-weight: 600; flex: 1; min-width: 200px; }
-  .gate1box { border: 1px solid #e2e1dc; border-radius: 8px; padding: .9rem 1.1rem; margin: .6rem 0; background: #f8f8f6; }
-  .adv { border: 1px solid #e2e1dc; border-radius: 8px; padding: .9rem 1.1rem; margin: .6rem 0; background: #f8f8f6; }
-  .adv-lbl { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #b3261e; margin-bottom: 5px; }
-  .adv-body { font-size: 13px; line-height: 1.65; color: #1a1a1a; }
-  .adv-body p { margin-bottom: .6rem; }
-  .adv-body p:last-child { margin-bottom: 0; }
-  .footer-note { margin-top: 1.5rem; font-size: 11px; color: #6b6b68; border-top: 1px solid #e2e1dc; padding-top: 10px; line-height: 1.6; }
-  @media (max-width: 600px) {
-    .wrap { padding: 1.25rem 1.1rem 1.75rem; }
-    .title { font-size: 19px; }
-    table, th, td { font-size: 11.5px; }
-    .kv-k { min-width: 130px; }
-  }
+:root{
+  --ink:#18212b; --muted:#607080; --line:#d9e0e7; --panel:#f6f8fa;
+  --navy:#163a5f; --green:#176b45; --amber:#9a6500; --red:#a22a2a; --blue:#245ea8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:#eef2f5;color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+main{max-width:1080px;margin:28px auto;background:white;padding:46px 54px;box-shadow:0 4px 22px #0001}
+h1{font-size:34px;margin:0 0 6px;color:var(--navy)}
+h2{font-size:22px;margin:34px 0 12px;border-bottom:2px solid var(--line);padding-bottom:6px;color:var(--navy)}
+h3{font-size:17px;margin:22px 0 8px}
+p{margin:8px 0}
+.subtitle{color:var(--muted);margin-bottom:24px}
+.verdict{border-left:6px solid var(--amber);background:#fff9e9;padding:18px 22px;margin:22px 0}
+.verdict strong{font-size:20px;color:#684600}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:8px;padding:14px 16px;background:var(--panel)}
+.card b{display:block;color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.04em}
+.card span{font-size:18px;font-weight:700}
+table{width:100%;border-collapse:collapse;margin:14px 0 20px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f1f4f7;color:#344454}
+.num{text-align:right;white-space:nowrap}
+.pass{color:var(--green);font-weight:700}.fail{color:var(--red);font-weight:700}
+.note{background:#f4f7fb;border:1px solid #dce5ef;padding:13px 16px;border-radius:7px}
+blockquote{margin:14px 0;padding:10px 18px;border-left:4px solid #9aa9b8;background:#f7f8fa}
+ul{margin-top:7px}
+.triline{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.triline div{border-top:4px solid var(--blue);background:#f5f8fc;padding:14px}
+footer{margin-top:42px;padding-top:16px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+@media(max-width:720px){main{margin:0;padding:25px 20px}.grid,.triline{grid-template-columns:1fr}}
+@media print{body{background:#fff}main{box-shadow:none;margin:0;max-width:none;padding:25px}a{color:inherit}}
 </style>
 </head>
-<body>
-<div class="wrap">
+<body><main>
+<header>
+<h1>AbbVie Inc. (ABBV)</h1>
+<div class="subtitle">Hybrid Portfolio Architect V4.2.5 — DSM Engine &amp; Adversarial Analyst | Reference price: $257.12 (Sept. 11, 2026)</div>
+</header>
 
-  <div class="eyebrow">Hybrid Portfolio Architect V4.2.1 — DSM Engine &middot; Override 9 Re-Run</div>
-  <div class="title">AbbVie (ABBV) — Apogee Deal Confirmation Update</div>
-  <div class="subtitle">Analysis Date: June 22, 2026 &middot; Price: $231.38 (was $216.49 on 6/19) &middot; +6.9% on deal confirmation</div>
+<section class="verdict">
+<strong>Unified Verdict: HOLD — NO NEW CAPITAL AT $257.12</strong>
+<p><b>Strict V4.2.5 classification:</b> DISQUALIFIED by the Structural Rot gate. <b>Business quality:</b> High. <b>Valuation:</b> Full/extended. Existing position: hold; new capital: wait for materially better entry conditions.</p>
+</section>
 
-  <div class="verdict-block">
-    <div class="verdict-title">&#10003; BUY — verdict unchanged, but the easy money on this specific catalyst is gone</div>
-    <div class="verdict-sub">Classification: LEADERSHIP (unchanged) &middot; Growth sleeve &middot; This is NOT a fresh "add the news" signal — the market already repriced it this morning</div>
-  </div>
-
-  <div class="hdr">Gate 1e — Override 9 Applied (Rumor &rarr; Confirmed)</div>
-  <div class="gate1box">
-    <div class="kv"><span class="kv-k">Status</span><span class="kv-v">Previously flagged as an unconfirmed, single-source rumor (Financial Times, June 19, 2026, citing unnamed sources). Now CONFIRMED via definitive merger agreement and joint 8-K filing, June 22, 2026.</span></div>
-    <div class="kv"><span class="kv-k">Deal terms</span><span class="kv-v">$135.11/share cash for Apogee Therapeutics (APGE), total equity value ~$10.9B, ~$10.1B net of Apogee's cash. All-cash, debt-financed. Board-approved both sides. Expected close Q3 2026.</span></div>
-    <div class="kv"><span class="kv-k">EPS dilution/accretion timeline</span><span class="kv-v amb">~$0.14/share dilutive in 2026, ~$0.46/share dilutive in 2027, turning accretive in 2032. This is a 6-year wait for this specific deal to pay for itself on EPS — a real, quantifiable near-term cost, not a free option.</span></div>
-    <div class="kv"><span class="kv-k">Per Override 9 protocol</span><span class="kv-v">Treating this as the expected resolution of a documented watch item, not a surprise requiring a full model rebuild. Gates 1-3 re-run below with confirmed terms.</span></div>
-  </div>
-
-  <div class="hdr">Gate 1 — Refreshed Output (Full Required Format)</div>
-  <div class="kv"><span class="kv-k">(a) VL report age</span><span class="kv-v">Unchanged from prior review — VL report dated June 26, 2026 remains the current anchor; no new VL print between then and now</span></div>
-  <div class="kv"><span class="kv-k">(b) Post-VL material developments</span><span class="kv-v amb">YES — the Apogee acquisition itself, confirmed today, is the material development. Not yet reflected in any VL estimate (VL's existing $14.25 2026E EPS predates this announcement and does not include the disclosed dilution).</span></div>
-  <div class="kv"><span class="kv-k">(c) EPS estimates updated</span><span class="kv-v amb">YES, modeled below. The disclosed ~$0.14/share 2026 dilution and ~$0.46/share 2027 dilution are now incorporated into the Updated Base scenario, which previously did not account for this specific, named cost.</span></div>
-  <div class="kv"><span class="kv-k">(d) FG/VL divergence</span><span class="kv-v">No new divergence introduced by this development; prior Gate 1d finding (no material divergence) stands.</span></div>
-  <div class="kv"><span class="kv-k">(e) Pending M&amp;A / rumor search (re-run)</span><span class="kv-v">No additional unconfirmed rumors found beyond the now-confirmed Apogee deal. Stated affirmatively per Gate 1e requirement.</span></div>
-
-  <div class="hdr">Gate 3 — Updated Optionality Table</div>
-  <table>
-    <colgroup><col style="width:30%"><col style="width:26%"><col style="width:22%"><col style="width:22%"></colgroup>
-    <thead><tr><th>Optionality Item</th><th>Status</th><th>Probability</th><th>Revenue Date</th></tr></thead>
-    <tbody>
-      <tr><td>Apogee / zumilokibart (IL-13, atopic dermatitis + asthma)</td><td>CONFIRMED definitive agreement; pending close Q3 2026, shareholder/regulatory approval outstanding</td><td><span class="badge badge-core">Medium ~50%</span></td><td>Zero revenue today; Phase 3 starting later this year; accretive only by 2032</td></tr>
-      <tr><td>Rinvoq alopecia areata indication</td><td>Unchanged — FDA submission filed</td><td><span class="badge badge-pass">High &gt;70%</span></td><td>2027</td></tr>
-      <tr><td>Skyrizi Crohn's combination</td><td>Unchanged — Phase 2b positive data</td><td><span class="badge badge-core">Medium ~50%</span></td><td>2029-2030</td></tr>
-      <tr><td>RemeGen PD-1/VEGF bispecific</td><td>Unchanged — deal closed prior to this review</td><td><span class="badge badge-core">Medium ~45%</span></td><td>2028-2029</td></tr>
-    </tbody>
-  </table>
-  <div class="section-note">Per Gate 3e's default treatment for confirmed-but-unconsummated M&amp;A: Apogee is classified Medium probability (~50%), not High, despite being a signed definitive agreement — deal-specific risk here includes Apogee shareholder vote and customary regulatory approval, both still outstanding through the Q3 2026 close target. This keeps Apogee in the bull EPS scenario, consistent with how it was already being treated directionally before confirmation, rather than promoting it to the base case prematurely.</div>
-
-  <div class="hdr">What actually changed in the model</div>
-  <table>
-    <colgroup><col style="width:28%"><col style="width:24%"><col style="width:28%"><col style="width:20%"></colgroup>
-    <thead><tr><th>Input</th><th>Prior review (6/19)</th><th>This review (6/22)</th><th>Change</th></tr></thead>
-    <tbody>
-      <tr><td>Price</td><td>$216.49</td><td>$231.38</td><td class="amb">+6.9%</td></tr>
-      <tr><td>2026E EPS (Updated Base)</td><td>~$14.25 (no Apogee drag)</td><td>~$14.11 (incl. ~$0.14 dilution)</td><td class="red">&minus;$0.14</td></tr>
-      <tr><td>2027E EPS (Updated Base)</td><td>~$16.10</td><td>~$15.64 (incl. ~$0.46 dilution)</td><td class="red">&minus;$0.46</td></tr>
-      <tr><td>2030 EPS (Updated Base)</td><td>$19.80</td><td>$19.50 (modest drag persists)</td><td class="red">&minus;$0.30</td></tr>
-      <tr><td>Pipeline quality (bull case)</td><td>RemeGen, etentamig, obesity early-stage</td><td>+ confirmed late-stage IL-13 asset targeting a Dupixent-competitive market</td><td class="grn">Improved</td></tr>
-    </tbody>
-  </table>
-
-  <div class="hdr">Module 14 — Updated 2030 Back-Calc (re-run at $231.38 entry)</div>
-  <table>
-    <colgroup><col style="width:28%"><col style="width:13%"><col style="width:13%"><col style="width:15%"><col style="width:14%"><col style="width:17%"></colgroup>
-    <thead><tr><th>Scenario</th><th>2030 EPS</th><th>Target P/E</th><th>2030 Price</th><th>+Div (4yr)</th><th>IRR from $231.38</th></tr></thead>
-    <tbody>
-      <tr><td>(a) VL Base</td><td>$18.50</td><td>15.6x</td><td>$288.60</td><td>$30.00</td><td class="amb">~8.3%</td></tr>
-      <tr><td>(b) Updated Base (incl. Apogee dilution)</td><td>$19.50</td><td>17.3x</td><td>$337.35</td><td>$30.50</td><td class="grn">~10.9%</td></tr>
-      <tr><td>(c) Bear (Skyrizi/Rinvoq deceleration)</td><td>$16.00</td><td>14.0x</td><td>$224.00</td><td>$28.50</td><td class="red">~1.6%</td></tr>
-      <tr><td>(d) Bull (Apogee + obesity/oncology optionality land)</td><td>$23.00</td><td>20.8x</td><td>$478.40</td><td>$31.50</td><td class="grn">~13.6%</td></tr>
-    </tbody>
-  </table>
-  <div class="section-note"><strong>Key finding:</strong> the Updated Base case still clears the 10% hurdle (10.9%), so LEADERSHIP classification is preserved — but every IRR figure has compressed versus the prior review, purely because you'd now be paying $231 instead of $216 for the same underlying business plus a long-dated, dilutive-near-term pipeline addition. The VL Base scenario has fallen from comfortably-clearing (10.5%) to barely-clearing (8.3%) the hurdle. The stock did the work of pricing in the good news already — you're now buying after the re-rating, not before it.</div>
-
-  <div class="hdr">Pre-Verdict Checklist — Gate 4: Quick Symmetry Check (BUY verdict, abbreviated per spec)</div>
-  <div class="adv">
-    <div class="adv-lbl">Adversarial Analyst — Should You Chase This Move?</div>
-    <div class="adv-body">
-      <p>Be honest about what actually happened today: the stock moved up ~6.9% on news that won't be EPS-accretive until 2032. That's not the market pricing in near-term earnings power — it's the market re-rating the long-term pipeline-quality story, rewarding AbbVie for buying a credible, late-stage, Dupixent-competitive asset rather than another early-stage lottery ticket. That's a legitimate reason for a re-rating, but it's already happened. Buying today means paying today's price for tomorrow's narrative, which the market has already substantially captured.</p>
-      <p>The Vertical Wall question (per the FOMO Filter) is worth asking directly: did price move further than the underlying EPS justifies? Here, EPS estimates actually went DOWN slightly (near-term dilution), while price went UP 6.9% — that's a classic short-term divergence the framework is built to flag. It doesn't mean the move is wrong on a 7-year view, but it does mean today's price embeds more optimism about 2032+ than today's numbers can verify.</p>
-    </div>
-  </div>
-
-  <div class="hdr">Should you add more — direct answer</div>
-  <table>
-    <colgroup><col style="width:40%"><col style="width:60%"></colgroup>
-    <tbody>
-      <tr><td>Verdict change</td><td><span class="badge badge-pass">NONE — still BUY/LEADERSHIP</span></td></tr>
-      <tr><td>Is today specifically a good add point</td><td><span class="badge badge-warn">NOT IDEAL — buying after a 6.9% pop on a long-dated, dilutive catalyst</span></td></tr>
-      <tr><td>Original strike framing</td><td>$216.49 was already inside the attractive zone, below VL's 18-month midpoint ($284) and below analyst consensus (~$253)</td></tr>
-      <tr><td>New price vs. consensus target</td><td>$231.38 vs. ~$253.55 consensus — still ~9.6% below consensus, still has room, but less margin than three days ago</td></tr>
-    </tbody>
-  </table>
-  <div class="section-note">If you already own ABBV from the prior entry near $216, this news is a genuine positive for the long-term thesis and you don't need to do anything — hold, the LEADERSHIP classification and phased-entry plan stand. If you're deciding whether to add <em>today specifically</em>, the honest answer is this is a worse entry point than three days ago, not a better one — you'd be paying a premium for a catalyst that's already been priced in, with no corresponding near-term earnings improvement to justify chasing it. The thesis didn't get better enough to justify the higher price; the price moved on sentiment about a deal that doesn't pay off for six years.</div>
-
-  <div class="verdict-block" style="margin-top:1.25rem;">
-    <div class="verdict-title">&#10003; BUY (phased entry) — LEADERSHIP, unchanged</div>
-    <div class="verdict-sub">
-      If you're continuing a phased entry plan and this was simply your next scheduled tranche regardless of daily price action, there's no reason to deviate — the fundamentals still clear the hurdle and the long-term pipeline quality genuinely improved.<br><br>
-      If you're asking "should I add <em>because of</em> today's news," the better discipline is to let the post-deal volatility settle over the next 1-2 weeks rather than chasing the pop — M&amp;A-driven moves often give back some of the initial reaction once the immediate dilution math gets fully digested by the market. There's no urgency here; this isn't a name with a narrow window that closes.
-    </div>
-  </div>
-
-  <div class="footer-note">Hybrid Portfolio Architect V4.2.1 — DSM Engine &middot; Generated for personal use &middot; Not financial advice</div>
-
+<div class="grid">
+<div class="card"><b>DSM Safety Score</b><span>8.0 / 10 — PASS</span></div>
+<div class="card"><b>Structural Qualification</b><span>FAIL — Structural Rot</span></div>
+<div class="card"><b>FAST Graphs Score</b><span>72 / 100</span></div>
+<div class="card"><b>Blended P/E</b><span>20.11×</span></div>
+<div class="card"><b>Dividend Yield</b><span>2.69%</span></div>
+<div class="card"><b>2033 Hurdle</b><span>10% Total Return</span></div>
 </div>
-</body>
-</html>
+
+<h2>1. Gate 1 — Data Freshness</h2>
+<p>The June 26 Value Line report showed ABBV at $221.59, projected 2026 EPS of $14.25, and identified Skyrizi/Rinvoq as the principal long-term growth drivers. Subsequent Q2 results and the completed Apogee Therapeutics acquisition materially update that baseline.</p>
+<p>Q2 revenue reached approximately $16.99 billion, up 10.2%. Skyrizi grew 24.4%, Rinvoq 24.5%, and neuroscience 20.3%, while Humira declined 35.9%. AbbVie completed the Apogee acquisition on September 3 and reaffirmed 2026 adjusted EPS guidance of $13.87–$14.07. The refreshed model therefore uses the $13.97 guidance midpoint rather than Value Line's stale $14.25 estimate.</p>
+<p><span class="pass">Gate 1: MATERIAL FINDING — model refreshed.</span></p>
+
+<h2>2. Safety Score &amp; Structural Qualification</h2>
+<table>
+<thead><tr><th>FAST Graphs metric</th><th class="num">Score / value</th></tr></thead>
+<tbody>
+<tr><td>Overall FG score</td><td class="num">72 / 100</td></tr>
+<tr><td>Cash-flow generation</td><td class="num">89</td></tr>
+<tr><td>Profitability</td><td class="num">72</td></tr>
+<tr><td>Predictability</td><td class="num">73</td></tr>
+<tr><td>Growth</td><td class="num">36</td></tr>
+<tr><td>Financial strength</td><td class="num">21</td></tr>
+<tr><td>S&amp;P credit rating</td><td class="num">A−</td></tr>
+<tr><td>LT Debt / Capital</td><td class="num">97.48%</td></tr>
+</tbody></table>
+
+<h3>Safety Score</h3>
+<p>V4.2 assigns A− credit a 7.0 base score. Value Line's roughly 8% five-year dividend growth adds +1.0. Revenue growth is above the Zombified Capital trigger and no specific AI commoditization pathway is established.</p>
+<p><span class="pass">DSM Safety Score = 8.0 / 10 — PASS.</span></p>
+
+<h3>Module 12 conflict</h3>
+<blockquote>Total liabilities &gt; 90% of total assets → FLAG — Structural Rot.</blockquote>
+<p>At June 30, AbbVie had approximately $135.1 billion of assets and a roughly $5.9 billion equity deficit. Under literal V4.2.5 application, liabilities therefore exceed the Structural Rot threshold. Unlike BDCs and REITs, the framework provides no pharmaceutical-sector exemption.</p>
+<p><span class="fail">Module 12: STRUCTURAL ROT — FAIL.</span></p>
+<div class="note">This mechanical classification should not be confused with a claim of imminent financial distress. AbbVie's operating cash generation remains strong; the issue is strict framework qualification.</div>
+
+<h2>3. Operating Engine</h2>
+<p>The post-Humira transition is working. Skyrizi and Rinvoq have become the core immunology engines while neuroscience supplies a meaningful second growth pillar. Humira is now much smaller and declining sharply without preventing consolidated growth.</p>
+<table>
+<thead><tr><th>Franchise</th><th class="num">Approx. Q2 revenue share</th><th>DSM interpretation</th></tr></thead>
+<tbody>
+<tr><td>Immunology</td><td class="num">52%</td><td>Primary engine; Skyrizi/Rinvoq exceptionally strong</td></tr>
+<tr><td>Neuroscience</td><td class="num">19%</td><td>Strong secondary growth engine</td></tr>
+<tr><td>Oncology</td><td class="num">10%</td><td>Weak spot; Imbruvica erosion</td></tr>
+<tr><td>Aesthetics</td><td class="num">8%</td><td>Essentially flat</td></tr>
+<tr><td>Other</td><td class="num">11%</td><td>Diversification</td></tr>
+</tbody></table>
+<p><span class="pass">Gate 2: PASS, with immunology concentration risk.</span></p>
+
+<h2>4. Gate 3 — Optionality</h2>
+<p>The Apogee acquisition adds late-stage immunology pipeline optionality, including zumilokibart and APG273. Management expects near-term EPS dilution, with accretion beginning around 2032. That timing fits the DSM 2033 horizon, but the pipeline is treated as bull-case optionality rather than base earnings.</p>
+<p><span class="pass">Gate 3: PASS / positive optionality.</span></p>
+
+<h2>5. Valuation — The Vertical Wall</h2>
+<p>The user's FAST Graphs capture shows ABBV at $257.12, a 20.11× blended P/E, 15.0× fair-value ratio, 14.41× normal P/E and a 2.69% dividend yield. The performance panel also shows approximately 14.63% price CAGR versus approximately 0.14% EPS CAGR over the displayed period.</p>
+<p>That price/earnings divergence is the V4.2.5 <b>Vertical Wall</b>: market price has appreciated materially faster than the earnings engine. The company has improved, but the stock has become expensive faster.</p>
+
+<h2>6. 2033 Back-Calc</h2>
+<p>Because the supplied materials do not provide a reliable conversion table for translating Value Line's qualitative quality measures into the framework's required 1–20 Quality Score, an exact SQ target P/E is not fabricated. Instead, the return geometry is bracketed using observable valuation anchors.</p>
+<table>
+<thead><tr><th>Scenario</th><th class="num">2033 EPS</th><th class="num">Terminal P/E</th><th class="num">Terminal price</th><th class="num">Approx. 7-year IRR incl. dividends</th></tr></thead>
+<tbody>
+<tr><td>Bear</td><td class="num">~$22.43</td><td class="num">14×</td><td class="num">~$314</td><td class="num">~5.6%</td></tr>
+<tr><td>Conservative base</td><td class="num">~$29.93</td><td class="num">15×</td><td class="num">~$449</td><td class="num">~10.3%</td></tr>
+<tr><td>VL-style base</td><td class="num">~$29.93</td><td class="num">16×</td><td class="num">~$479</td><td class="num">~11.2%</td></tr>
+<tr><td>FG-growth bull</td><td class="num">~$39.03</td><td class="num">18×</td><td class="num">~$703</td><td class="num">~16.9%</td></tr>
+</tbody></table>
+<p>The conservative 11.5%-growth / 15× terminal case supports a roughly <b>$263 maximum entry price</b> for exactly a 10% return. At $257.12, ABBV is therefore near the hurdle boundary rather than trading at a compelling margin of safety.</p>
+
+<h2>7. Mandatory 10-Year $10K Simulation</h2>
+<table>
+<thead><tr><th>EPS CAGR assumption</th><th class="num">Approx. terminal value incl. dividends</th><th class="num">$10K becomes</th><th class="num">Annualized TR</th></tr></thead>
+<tbody>
+<tr><td>5%</td><td class="num">~$427/share</td><td class="num">~$16,621</td><td class="num">~5.2%</td></tr>
+<tr><td>8%</td><td class="num">~$552/share</td><td class="num">~$21,463</td><td class="num">~7.9%</td></tr>
+<tr><td>11.5% VL case</td><td class="num">~$722/share</td><td class="num">~$28,073</td><td class="num">~10.9%</td></tr>
+</tbody></table>
+<p>Starting annual dividend income on $10,000 is approximately $269. With 6.5% dividend growth, year-ten annual income rises to roughly $505 before reinvestment. The 4% Trim Rule passes under the 11.5% growth assumption but would fail if sustainable growth fell toward approximately 5%.</p>
+
+<h2>8. Gate 4 — Steel Man</h2>
+<ul>
+<li><b>Humira replacement:</b> Skyrizi and Rinvoq have demonstrated strong growth and now materially outweigh Humira.</li>
+<li><b>Diversification:</b> neuroscience is a credible second growth engine rather than a minor adjunct.</li>
+<li><b>Pipeline:</b> Apogee creates long-duration optionality aligned with the 2033 horizon.</li>
+<li><b>Cash generation:</b> operating cash generation remains formidable despite acquisition-related balance-sheet distortion.</li>
+</ul>
+<p>All four are credible bull arguments and are explicitly conceded.</p>
+
+<h2>9. Adversarial Analyst</h2>
+<p><b>Skyrizi/Rinvoq:</b> conceded, but concentration is migrating rather than disappearing. At a valuation above 20× earnings, the stock has less room for indication, pricing or competitive disappointment.</p>
+<p><b>Neuroscience:</b> conceded and the strongest rebuttal to the concentration bear case. Oncology and aesthetics are less convincing growth contributors.</p>
+<p><b>Apogee:</b> conceded as optionality, not base earnings. Near-term dilution precedes expected accretion around 2032.</p>
+<p><b>Cash generation:</b> conceded. It is precisely why the Structural Rot flag should be read as a mechanical framework result rather than evidence of imminent distress.</p>
+<p><b>Bear-case weakness:</b> the bear thesis must overcome a company currently producing double-digit revenue growth and &gt;20% growth in several major franchises. The principal bear case is therefore valuation plus balance-sheet architecture—not current operating deterioration.</p>
+
+<h2>10. Pre-Verdict Checklist</h2>
+<table>
+<tbody>
+<tr><th>Gate 1 — Freshness</th><td>Material update; Q2 and Apogee incorporated. <span class="pass">PASS after refresh</span></td></tr>
+<tr><th>Gate 2 — Completeness</th><td>Major therapeutic franchises considered. <span class="pass">PASS</span></td></tr>
+<tr><th>Gate 3 — Optionality</th><td>Apogee/pipeline recognized in bull case. <span class="pass">PASS / POSITIVE</span></td></tr>
+<tr><th>Gate 4 — Steel Man</th><td>Four credible arguments evaluated and conceded. <span class="pass">COMPLETE</span></td></tr>
+<tr><th>Gate 5 — Strike discipline</th><td>$257 offers only a thin cushion over the 10% conservative-base hurdle.</td></tr>
+<tr><th>Gate 6 — Tax</th><td>Not triggered; taxable-account implications were not requested.</td></tr>
+<tr><th>Structural Qualification</th><td><span class="fail">FAIL — Structural Rot</span></td></tr>
+</tbody>
+</table>
+
+<h2>11. Tri-Line Audit</h2>
+<div class="triline">
+<div><b>ENGINE — Strong</b><p>Humira replacement is working. Skyrizi/Rinvoq plus neuroscience provide credible growth and Apogee adds optionality.</p></div>
+<div><b>FRICTION — High</b><p>~20× earnings versus 15× FG fair value / 14.41× normal P/E. Price has outrun earnings; balance sheet triggers Structural Rot.</p></div>
+<div><b>EXIT — Not triggered</b><p>Current operations do not justify dumping a quality business, but valuation and structural qualification eliminate the case for incremental capital.</p></div>
+</div>
+
+<h2>Final DSM V4.2.5 Decision</h2>
+<section class="verdict">
+<strong>ABBV: HOLD — NO ADD AT $257.12</strong>
+<p><b>Strict classification: DISQUALIFIED</b> because Module 12's Structural Rot condition is triggered and the framework contains no applicable pharmaceutical exemption.</p>
+<p>For an existing position accumulated near the prior ~$217 blended cost, hold. For new money, the report identifies <b>$220–$230</b> as a more interesting range and <b>~$195–$210</b> as a materially stronger margin-of-safety zone.</p>
+<p><b>Investment conclusion:</b> ABBV remains a high-quality business, but at $257 it is no longer an obviously attractive investment under the V4.2.5 return hurdle and qualification rules.</p>
+</section>
+
+<h2>Sources &amp; Analytical Basis</h2>
+<p>This HTML report is a formatted version of the ABBV DSM V4.2.5 analysis prepared from the user's June 26, 2026 Value Line ABBV report, the supplied FAST Graphs screenshots dated September 11, 2026, the Hybrid Portfolio Architect V4.2.5 governing specification and incorporated predecessor provisions, plus the current company/SEC information used in the original analysis.</p>
+<p>Primary external sources used in the original analysis: AbbVie investor relations and press releases; AbbVie SEC Form 10-Q for the quarter ended June 30, 2026. Figures attributed to FAST Graphs and Value Line derive from the user-provided materials.</p>
+
+<footer>
+Prepared as investment decision support under Hybrid Portfolio Architect V4.2.5. This report preserves the conclusions and scenario assumptions of the preceding ABBV analysis; it is not a new market-data refresh.
+</footer>
+</main></body></html>
